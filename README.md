@@ -49,11 +49,25 @@ Sage-DexMan builds on a pretrained 4B Cosmos video backbone and jointly generate
 <img src="docs/media/method_v2.png" width="100%" alt="Sage-DexMan architecture: modality encoders, joint attention, and decoders with physical-chain consistency losses."/>
 </p>
 
-1. **Interaction–articulation modality incorporation.** Adds 3D point flow for hand–object contact and hand topology from forward kinematics, defined even under occlusion.
-2. **Visual-aligned geometric encoding.** Each geometric token reuses the RoPE position `(t,h,w)` of the video patch it projects onto, linking a fingertip to its pixels.
-3. **Physical chain consistency learning.** Photometric, geometric and kinematic losses make adjacent predictions on the chain agree.
+At inference all four modalities are generated and only the action chunk is executed. The three modules are:
 
-At inference all four modalities are generated and only the action chunk is executed.
+### ① Interaction–articulation modality incorporation
+
+Adds **3D point flow** for hand–object contact and **hand topology** from forward kinematics, defined even under occlusion.
+
+<p align="center"><img src="docs/media/module1.png" width="72%" alt="Module 1: dense 3D tracks are grouped into hand-guided clusters by a Sonata PTv3 encoder; robot joint states give FK keypoints; both become geometry and motion tokens next to the existing video and action tokens."/></p>
+
+### ② Visual-aligned geometric encoding
+
+Each geometric token reuses the RoPE position `(t,h,w)` of the video patch it projects onto, linking a fingertip to its pixels.
+
+<p align="center"><img src="docs/media/module2.png" width="72%" alt="Module 2: video, point flow and hand topology share one patch grid over three time steps, so a fingertip token and the pixels showing it carry the same position."/></p>
+
+### ③ Physical chain consistency learning
+
+Photometric, geometric and kinematic losses make adjacent predictions on the chain agree.
+
+<p align="center"><img src="docs/media/module3.png" width="72%" alt="Module 3: projected 3D points must land on matching pixels; flow on the hand must follow the keypoints; FK of the predicted joints must reproduce the predicted hand topology."/></p>
 
 ## Results
 
