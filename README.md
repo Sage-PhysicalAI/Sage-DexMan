@@ -36,16 +36,10 @@ That works for parallel grippers, whose actions show up almost directly as visib
 
 Our key insight: this correspondence can be **factorized physically** instead of inferred from underdetermined pixels.
 
-```mermaid
-flowchart LR
-    V["Video<br/>appearance"] -- "photometric<br/>3D flow projected by the camera must match pixels" --> F["3D point flow<br/>interaction"]
-    F -- "geometric<br/>flow on the hand must follow its keypoints" --> H["Hand topology<br/>articulation"]
-    H -- "kinematic<br/>FK of the joint commands must give the keypoints" --> A["Action<br/>joint commands"]
-    style V fill:#e6f0e0,stroke:#4F8F2F
-    style F fill:#fbeadb,stroke:#E07A1F
-    style H fill:#ece4f6,stroke:#7E50C4
-    style A fill:#e3e9f7,stroke:#2B5FC8
-```
+<p align="center">
+<img src="docs/media/why_grounding.png" width="100%" alt="Left: a naive WAM couples video and action only implicitly, so a plausible predicted future can come with a wrong executed action. Right: Sage-DexMan links video, 3D point flow, hand topology and action through photometric, geometric and kinematic consistency, so the predicted future matches the executed outcome."/>
+<br/><sub><b>(a)</b> A naive WAM must read the action from a small, occluded image region; its predicted video looks right while the executed action drops the pipette. <b>(b)</b> Sage-DexMan routes the same link through 3D point flow and hand topology, and every step is checked by projection, local motion or kinematics.</sub>
+</p>
 
 ## Method
 
