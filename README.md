@@ -52,7 +52,7 @@ flowchart LR
 Sage-DexMan builds on a pretrained 4B Cosmos video backbone and jointly generates four modalities: video, 3D point flow, hand topology and actions. It is obtained by post-training alone: the video tokenizer is not retrained and no separate dynamics model is learned.
 
 <p align="center">
-<img src="docs/media/method.png" width="100%" alt="Sage-DexMan architecture: modality encoders, joint attention, and decoders with physical-chain consistency losses."/>
+<img src="docs/media/method_v2.png" width="100%" alt="Sage-DexMan architecture: modality encoders, joint attention, and decoders with physical-chain consistency losses."/>
 </p>
 
 1. **Interaction–articulation modality incorporation.** Adds 3D point flow for hand–object contact and hand topology from forward kinematics, defined even under occlusion.
